@@ -10,6 +10,8 @@ You can click the Preview link to take a look at your changes.
 <h1 align="center">Hi 👋, I'm Ahmet</h1>
 <h3 align="center">A passionate full-stack developer from Turkey</h3>
 
+**[nirengi](https://github.com/Nirengi-AI)** — co-founder. AI products, sector by sector.
+
 <p align="left"> <img src="https://komarev.com/ghpvc/?username=ahmetinci06&label=Profile%20views&color=0e75b6&style=flat" alt="ahmetinci06" /> </p>
 
 <p align="left"> <a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-profile-trophy.vercel.app/?username=ahmetinci06" alt="ahmetinci06" /></a> </p>
