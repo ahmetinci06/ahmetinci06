@@ -1,6 +1,4 @@
 - 👋 Hi, I’m @ahmetinci06
-- 👀 I’m interested in All of things about Computers, electricity, physics and math!
-- 🌱 I’m currently learning to create a Discord Bot with JavaScript.
 - 💞️ I’m looking to collaborate on My repositories.
 - 📫 Reach me by e-mail, instagram or twitter.
 
@@ -16,13 +14,9 @@ You can click the Preview link to take a look at your changes.
 
 <p align="left"> <a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-profile-trophy.vercel.app/?username=ahmetinci06" alt="ahmetinci06" /></a> </p>
 
-- 🔭 I’m currently working on [learnsphere](**hidden**)
-
-- 🌱 I’m currently learning **Next.Js, ML, Three.JS**
 
 - 📫 How to reach me **prtkgmr@gmail.com**
 
-- ⚡ Fun fact **i envy**
 
 <h3 align="left">Connect with me:</h3>
 <p align="left">
