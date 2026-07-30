@@ -1,12 +1,3 @@
-- 👋 Hi, I’m @ahmetinci06
-- 💞️ I’m looking to collaborate on My repositories.
-- 📫 Reach me by e-mail, instagram or twitter.
-
-<!---
-ahmetinci06/ahmetinci06 is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-You can click the Preview link to take a look at your changes.
---->
-
 <h1 align="center">Hi 👋, I'm Ahmet</h1>
 <h3 align="center">A passionate full-stack developer from Turkey</h3>
 
