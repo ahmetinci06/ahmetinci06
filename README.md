@@ -7,7 +7,7 @@
 
 <p align="left"> <img src="https://komarev.com/ghpvc/?username=ahmetinci06&label=Profile%20views&color=0e75b6&style=flat" alt="ahmetinci06" /> </p>
 
-- 📫 How to reach me **prtkgmr@gmail.com**
+- 📫 How to reach me **ahmetainci@gmail.com**
 
 
 <p><img align="center" src="https://github-readme-streak-stats.herokuapp.com/?user=ahmetinci06&" alt="ahmetinci06" /></p>
