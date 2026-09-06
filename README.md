@@ -1,8 +1,8 @@
 <h1 align="center">Hi 👋, I'm Ahmet</h1>
 <h3 align="center">A passionate full-stack developer from Turkey</h3>
 
-**[sylvan](https://github.com/Sylvan-Ai)** ——— founder
-    <-------|AI products, sector by sector.|------->
+ founder — **[sylvan](https://github.com/Sylvan-Ai)**. </br>
+——> AI products, sector by sector. <—— </br>
 **[nirengi](https://github.com/Nirengi-AI)** — co-founder.
 
 <p align="left"> <img src="https://komarev.com/ghpvc/?username=ahmetinci06&label=Profile%20views&color=0e75b6&style=flat" alt="ahmetinci06" /> </p>
