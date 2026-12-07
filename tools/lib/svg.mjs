@@ -10,10 +10,13 @@ export function esc(text) {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+/** Every generated picture carries this attribute, so a build can tell its own files from hand-made ones. */
+export const GENERATED = 'data-generator="tools/build.mjs"';
+
 /** Wraps a document: fixed size, title and description for screen readers. */
 export function document({ width, height, title, desc, defs = '', style = '', body }) {
   return [
-    `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc" fill="none">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc" fill="none" ${GENERATED}>`,
     `<title id="title">${esc(title)}</title>`,
     `<desc id="desc">${esc(desc)}</desc>`,
     style ? `<style>${style.replace(/\s*\n\s*/g, '')}</style>` : '',

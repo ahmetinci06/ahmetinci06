@@ -14,10 +14,12 @@ npm run check   # static checks on every SVG and on ../README.md
 - `scenes/parts.mjs`: section signs, buttons, stack chips, footer.
 - `lib/`: text to outlines, sakura shapes, the 24 fps animation grid, SVG helpers.
 
+The build only touches its own files: every generated SVG carries `data-generator="tools/build.mjs"`, each file is written to a temporary name and renamed into place, and a stale file is removed only if it carries that marker. Anything else you put in `assets/` stays.
+
 Rules the checks enforce or the scenes follow:
 
 - GitHub serves these files with a strict CSP and no fonts, so headline text is drawn as outlines; small captions use system fonts.
-- No `<script>`, no external references, no SMIL. Motion is CSS `steps()` on one 24 fps grid, which keeps redraws cheap.
+- No `<script>`, no external references, no SMIL, no transitions. Every animation uses CSS `steps()` on one 24 fps grid, which keeps redraws cheap.
 - Every animated file has a `prefers-reduced-motion` rule and still reads when frozen.
 - Size budgets per file are in `check.mjs`.
 

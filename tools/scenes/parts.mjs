@@ -91,9 +91,9 @@ export function footer() {
     petals += `<g transform="translate(${W + 20} ${n(y)})"><g class="blow" style="${timing({ dur, delay: grid(r.range(0, dur)), segments: 2 })}"><g class="spin" style="${timing({ dur: grid(r.range(3, 6), 4), segments: 4 })}"><use href="#sk-petal" transform="rotate(${n(r.range(0, 360))}) scale(${n(r.range(0.45, 0.8), 2)})"/></g></g></g>`;
   }
   const style = `
-.blow { animation: blow 12s infinite; }
+.blow { animation: blow 12s ${steps(12, 2)} infinite; }
 @keyframes blow { 0% { transform: translate(0, 0); } 50% { transform: translate(-620px, 10px); } 100% { transform: translate(-1260px, -6px); } }
-.spin { transform-box: fill-box; transform-origin: center; animation: spin 5s infinite; }
+.spin { transform-box: fill-box; transform-origin: center; animation: spin 5s ${steps(5, 4)} infinite; }
 @keyframes spin { 0% { transform: rotate(0) scaleX(1); } 25% { transform: rotate(90deg) scaleX(.25); } 50% { transform: rotate(180deg) scaleX(1); } 75% { transform: rotate(270deg) scaleX(.25); } 100% { transform: rotate(360deg) scaleX(1); } }
 .run { animation: run 5s ${steps(5)} infinite; }
 @keyframes run { from { transform: translateX(-160px); } to { transform: translateX(${W}px); } }

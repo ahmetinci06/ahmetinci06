@@ -1,7 +1,8 @@
 // Writes every SVG of the profile into ../assets. Run: npm run build
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { GENERATED } from './lib/svg.mjs';
 import { hero } from './scenes/hero.mjs';
 import { lab } from './scenes/lab.mjs';
 import { AMBER, button, chip, CYAN, footer, MINT, PINK, sign, VIOLET } from './scenes/parts.mjs';
@@ -27,6 +28,7 @@ export const slug = (label) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
+// Everything is drawn in memory first: if a scene throws, assets/ is left as it was.
 const outputs = {
   'hero.svg': hero(),
   'lab.svg': lab(),
@@ -39,15 +41,31 @@ const outputs = {
   'btn-sylvan.svg': button({ label: 'sylvanai.io', color: CYAN }),
 };
 for (const [label, color] of STACK) outputs[`stack-${slug(label)}.svg`] = chip({ label, color });
+for (const [file, svg] of Object.entries(outputs)) {
+  if (!svg.includes(GENERATED)) throw new Error(`${file} lacks the generator marker: build it with document()`);
+}
 
-// Start clean so a renamed piece leaves no stale file behind.
-rmSync(root, { recursive: true, force: true });
 mkdirSync(root, { recursive: true });
 let total = 0;
 for (const [file, svg] of Object.entries(outputs)) {
-  writeFileSync(join(root, file), svg);
+  // Write beside the target, then rename: the swap is atomic, so the README never sees half a file.
+  const target = join(root, file);
+  const temp = `${target}.${process.pid}.tmp`;
+  writeFileSync(temp, svg);
+  renameSync(temp, target);
   const kb = Buffer.byteLength(svg) / 1024;
   total += kb;
   console.log(`${file.padEnd(34)} ${kb.toFixed(1).padStart(6)} KB`);
 }
-console.log(`${String(readdirSync(root).length).padStart(2)} files ${''.padEnd(22)} ${total.toFixed(1).padStart(6)} KB`);
+
+// A piece that was renamed or dropped leaves its old file behind. Remove those, and only those:
+// a file without the generator marker was put there by hand and stays.
+for (const file of readdirSync(root)) {
+  if (!file.endsWith('.svg') || Object.hasOwn(outputs, file)) continue;
+  const path = join(root, file);
+  if (readFileSync(path, 'utf8').includes(GENERATED)) {
+    rmSync(path);
+    console.log(`removed stale ${file}`);
+  }
+}
+console.log(`${String(Object.keys(outputs).length).padStart(2)} files ${''.padEnd(22)} ${total.toFixed(1).padStart(6)} KB`);

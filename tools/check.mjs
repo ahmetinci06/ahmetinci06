@@ -21,12 +21,23 @@ for (const file of files) {
   if (!svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg"')) fail(`${file}: does not start with an <svg> root`);
   if (!/<title id="title">[^<]+<\/title>/.test(svg)) fail(`${file}: no <title>`);
   if (/<script|<foreignObject|<image|@import|javascript:/i.test(svg)) fail(`${file}: has script, foreignObject, image or import`);
-  // Nothing may load from elsewhere: every URL must be a fragment (#id) or a namespace.
-  const urls = [...svg.matchAll(/(?:href|xlink:href)="([^"]*)"|url\(([^)]*)\)/g)].map((m) => m[1] ?? m[2]);
+  if (/<(?:animate|animateMotion|animateTransform|set)\b/i.test(svg)) fail(`${file}: uses SMIL, which redraws every frame`);
+  // Nothing may load from elsewhere: every reference must be a fragment (#id) in this file.
+  // Attribute syntax allows spaces around "=" and either quote, so the patterns do too.
+  const urls = [...svg.matchAll(/\bhref\s*=\s*(["'])(.*?)\1|url\(\s*(["']?)(.*?)\3\s*\)/gi)].map((m) => m[2] ?? m[4]);
   for (const url of urls) if (!url.startsWith('#')) fail(`${file}: external reference ${url}`);
-  const ids = new Set([...svg.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
-  for (const url of urls) if (!ids.has(url.slice(1))) fail(`${file}: ${url} points to no element`);
-  if ([...svg.matchAll(/\sid="([^"]+)"/g)].length !== ids.size) fail(`${file}: duplicate ids`);
+  const idList = [...svg.matchAll(/\sid\s*=\s*(["'])(.*?)\1/g)].map((m) => m[2]);
+  const ids = new Set(idList);
+  for (const url of urls) if (url.startsWith('#') && !ids.has(url.slice(1))) fail(`${file}: ${url} points to no element`);
+  if (idList.length !== ids.size) fail(`${file}: duplicate ids`);
+  // Motion stays on the 24 fps grid: every animation must step, never interpolate per display frame.
+  for (const [, value] of svg.matchAll(/\banimation\s*:\s*([^;}"]+)/gi)) {
+    if (!/^none\b/.test(value.trim()) && !/steps\(/.test(value)) fail(`${file}: animation without steps(): ${value.trim()}`);
+  }
+  for (const [, value] of svg.matchAll(/animation-timing-function\s*:\s*([^;}"]+)/gi)) {
+    if (!value.trim().startsWith('steps(')) fail(`${file}: animation-timing-function is not steps(): ${value.trim()}`);
+  }
+  if (/\btransition\s*:/i.test(svg)) fail(`${file}: has a transition`);
   // Every element that opens must close (a cheap well-formedness check; the browser check is the real one).
   const opens = [...svg.matchAll(/<([a-zA-Z]+)(?:\s[^>]*?)?(?<!\/)>/g)].map((m) => m[1]);
   const closes = [...svg.matchAll(/<\/([a-zA-Z]+)>/g)].map((m) => m[1]);

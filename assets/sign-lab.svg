@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="230" height="56" viewBox="0 0 230 56" role="img" aria-labelledby="title desc" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="230" height="56" viewBox="0 0 230 56" role="img" aria-labelledby="title desc" fill="none" data-generator="tools/build.mjs">
 <title id="title">実験室 · lab</title>
 <desc id="desc">Section sign: lab.</desc>
 <style>.tube { animation: tube 7s steps(1, end) infinite; }@keyframes tube { 0%, 62%, 64.5%, 66%, 100% { opacity: 1; } 63% { opacity: .25; } 65.2% { opacity: .5; } }@media (prefers-reduced-motion: reduce) {*, *::before, *::after { animation: none !important; }.rm-hide { display: none; }.rm-show { display: inline; }}</style>

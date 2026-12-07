@@ -69,6 +69,17 @@ function simplify(commands, eps = 0.05) {
     if (len < 1e-9) return Math.hypot(px - ax, py - ay);
     return Math.abs(dx * (py - ay) - dy * (px - ax)) / len;
   };
+  // True when p sits on the segment a→b itself (within eps), not just on its line: a control
+  // point past either end would make the curve overshoot, so that curve is not a straight line.
+  const onSegment = (ax, ay, bx, by, px, py) => {
+    if (offLine(ax, ay, bx, by, px, py) >= eps) return false;
+    const dx = bx - ax;
+    const dy = by - ay;
+    const len = Math.hypot(dx, dy);
+    if (len < 1e-9) return true;
+    const along = ((px - ax) * dx + (py - ay) * dy) / len;
+    return along >= -eps && along <= len + eps;
+  };
   for (const c of commands) {
     if (c.type === 'M') {
       out.push({ ...c });
@@ -83,15 +94,15 @@ function simplify(commands, eps = 0.05) {
       continue;
     }
     let cmd = { ...c };
-    if (c.type === 'Q' && offLine(cx, cy, c.x, c.y, c.x1, c.y1) < eps) cmd = { type: 'L', x: c.x, y: c.y };
-    if (c.type === 'C' && offLine(cx, cy, c.x, c.y, c.x1, c.y1) < eps && offLine(cx, cy, c.x, c.y, c.x2, c.y2) < eps) cmd = { type: 'L', x: c.x, y: c.y };
+    if (c.type === 'Q' && onSegment(cx, cy, c.x, c.y, c.x1, c.y1)) cmd = { type: 'L', x: c.x, y: c.y };
+    if (c.type === 'C' && onSegment(cx, cy, c.x, c.y, c.x1, c.y1) && onSegment(cx, cy, c.x, c.y, c.x2, c.y2)) cmd = { type: 'L', x: c.x, y: c.y };
     const prev = out.at(-1);
     if (cmd.type === 'L' && prev && prev.type === 'L') {
       // Start of prev segment: the point before it.
       const before = out.at(-2);
       const bx = before && before.type !== 'Z' ? before.x : sx;
       const by = before && before.type !== 'Z' ? before.y : sy;
-      if (offLine(bx, by, cmd.x, cmd.y, prev.x, prev.y) < eps) {
+      if (onSegment(bx, by, cmd.x, cmd.y, prev.x, prev.y)) {
         prev.x = cmd.x;
         prev.y = cmd.y;
         cx = cmd.x;

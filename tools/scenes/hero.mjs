@@ -520,7 +520,7 @@ function typing() {
     ].join('');
     start += slots[li] + GAP;
   });
-  css = `.ch, .ln { animation: ${n(C, 4)}s steps(1, end) infinite; opacity: 0; } .ln { animation-name: ln0; } .ch { animation-name: ch; } .cu { animation: cu0 ${n(C, 4)}s infinite; }` + css;
+  css = `.ch, .ln { animation: ${n(C, 4)}s steps(1, end) infinite; opacity: 0; } .ln { animation-name: ln0; } .ch { animation-name: ch; } .cu { animation: cu0 ${n(C, 4)}s steps(1, end) infinite; }` + css;
   const first = textPath(mono, TYPED_LINES[0], { x: x0, y: baseline, size }).d;
   const firstWidth = [...TYPED_LINES[0]].length * cw;
   return {
@@ -537,7 +537,7 @@ function typing() {
 /* ---------- document ---------- */
 
 const STYLE = () => `
-.tw { animation: tw 4s infinite alternate; }
+.tw { animation: tw 4s ${steps(4)} infinite alternate; }
 @keyframes tw { from { opacity: .12; } to { opacity: 1; } }
 .halo { animation: halo 7s ${steps(7)} infinite alternate; }
 @keyframes halo { from { opacity: .78; } to { opacity: 1; } }
@@ -550,7 +550,7 @@ const STYLE = () => `
 .sign-a { animation: sign 9s steps(1, end) infinite; }
 .sign-b { animation: sign 6.5s steps(1, end) -2.25s infinite; }
 @keyframes sign { 0%, 70%, 72.4%, 74%, 100% { opacity: 1; } 71% { opacity: .2; } 71.6% { opacity: .85; } 73% { opacity: .3; } }
-.shimmer { transform-box: fill-box; transform-origin: center; animation: shimmer 4s infinite alternate; }
+.shimmer { transform-box: fill-box; transform-origin: center; animation: shimmer 4s ${steps(4)} infinite alternate; }
 @keyframes shimmer { from { transform: scaleX(.55); opacity: .08; } to { transform: scaleX(1.1); opacity: .34; } }
 .sway { transform-origin: 1216px 18px; animation: sway 6.5s ${steps(6.5)} infinite alternate; }
 @keyframes sway { from { transform: rotate(-.7deg); } to { transform: rotate(.55deg); } }
@@ -565,7 +565,7 @@ ${FALLS.map(([dx, dy], i) => `@keyframes f${i} { from { transform: translate(0, 
 @keyframes d0 { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
 @keyframes d1 { from { transform: translateX(-17px); } to { transform: translateX(17px); } }
 @keyframes d2 { from { transform: translate(-24px, -6px); } to { transform: translate(24px, 6px); } }
-.spin { transform-box: fill-box; transform-origin: center; animation: spin 5s infinite; }
+.spin { transform-box: fill-box; transform-origin: center; animation: spin 5s ${steps(5, 4)} infinite; }
 @keyframes spin { 0% { transform: rotate(0) scaleX(1); } 25% { transform: rotate(90deg) scaleX(.22); } 50% { transform: rotate(180deg) scaleX(1); } 75% { transform: rotate(270deg) scaleX(.22); } 100% { transform: rotate(360deg) scaleX(1); } }
 .glow { animation: glow 3.5s ${steps(3.5)} infinite alternate; }
 @keyframes glow { from { opacity: .86; } to { opacity: 1; } }
