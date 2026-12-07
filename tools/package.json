@@ -1,0 +1,20 @@
+{
+  "name": "ahmetinci06-profile-tools",
+  "private": true,
+  "type": "module",
+  "description": "Builds the animated SVGs of the GitHub profile README.",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node check.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "5.3.1",
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "@fontsource/m-plus-rounded-1c": "5.3.1",
+    "@fontsource/tilt-neon": "5.3.1",
+    "opentype.js": "2.0.0"
+  }
+}
